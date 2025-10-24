@@ -1,0 +1,6 @@
+# Rock Paper Scissors Game Requirements
+# Both CLI and GUI versions use only Python standard library modules
+# No external dependencies required
+
+# Python 3.6+ is recommended for enum and typing support
+# tkinter is included with most Python installations for the GUI version
