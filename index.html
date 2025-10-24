@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎮 Rock Paper Scissors - Fun Edition!</title>
+    <link rel="stylesheet" href="style.css">
+    <meta name="description" content="Play Rock Paper Scissors with a vibrant, fun interface! Challenge the computer in this classic game.">
+    <meta name="keywords" content="rock paper scissors, game, fun, interactive, web game">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎮 ROCK PAPER SCISSORS 🎮</h1>
+            <p class="subtitle">Choose your weapon and battle the computer!</p>
+        </header>
+        
+        <div class="score-board">
+            <div class="score-section player">
+                <h3>👤 YOU</h3>
+                <div class="score" id="player-score">0</div>
+            </div>
+            <div class="vs">VS</div>
+            <div class="score-section computer">
+                <h3>🤖 COMPUTER</h3>
+                <div class="score" id="computer-score">0</div>
+            </div>
+        </div>
+        
+        <div class="game-area">
+            <div class="choice-display">
+                <div class="player-choice">
+                    <h4>Your Choice</h4>
+                    <div class="choice-emoji" id="player-choice">❓</div>
+                </div>
+                <div class="result-display">
+                    <div class="result-text" id="result-text">Make your choice!</div>
+                </div>
+                <div class="computer-choice">
+                    <h4>Computer Choice</h4>
+                    <div class="choice-emoji" id="computer-choice">❓</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <h3>Choose your weapon:</h3>
+            <div class="choice-buttons">
+                <button class="choice-btn rock" onclick="playRound('rock')">
+                    🪨<br>ROCK
+                </button>
+                <button class="choice-btn paper" onclick="playRound('paper')">
+                    📄<br>PAPER
+                </button>
+                <button class="choice-btn scissors" onclick="playRound('scissors')">
+                    ✂️<br>SCISSORS
+                </button>
+            </div>
+        </div>
+        
+        <div class="action-buttons">
+            <button class="action-btn stats" onclick="showStats()">📊 Statistics</button>
+            <button class="action-btn reset" onclick="resetGame()">🔄 Reset Game</button>
+        </div>
+        
+        <div class="status-bar">
+            <span id="status-text">Rounds played: 0 | Ready to play!</span>
+        </div>
+    </div>
+    
+    <div id="stats-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeStats()">&times;</span>
+            <h2>📊 Game Statistics</h2>
+            <div id="stats-content"></div>
+        </div>
+    </div>
+    
+    <div id="welcome-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeWelcome()">&times;</span>
+            <h2>🎮 Welcome to Rock Paper Scissors!</h2>
+            <div class="welcome-content">
+                <p><strong>Game Rules:</strong></p>
+                <p>🪨 Rock crushes Scissors</p>
+                <p>📄 Paper covers Rock</p>
+                <p>✂️ Scissors cuts Paper</p>
+                <br>
+                <p>Click the buttons to make your choice!</p>
+                <p>Good luck and have fun! 🎉</p>
+                <br>
+                <button class="action-btn" onclick="closeWelcome()">Let's Play!</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

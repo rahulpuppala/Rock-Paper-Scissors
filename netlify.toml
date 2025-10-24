@@ -1,0 +1,27 @@
+[build]
+  # No build command needed for static HTML/CSS/JS
+  publish = "."
+
+[build.environment]
+  # No environment variables needed
+
+[[headers]]
+  # Apply these headers to all routes
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-XSS-Protection = "1; mode=block"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[redirects]]
+  # Redirect all routes to index.html for single-page app behavior
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[dev]
+  # Local development settings
+  command = "python3 -m http.server 8000"
+  port = 8000
+  publish = "."
